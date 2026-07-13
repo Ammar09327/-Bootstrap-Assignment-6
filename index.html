@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Profile</title>
+
+                                  <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+                                 <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+
+<style>
+
+:root{
+    --primary:#198754;
+    --light:#ffffff;
+    --bg:#f5f5f5;
+}
+
+body{
+    background:var(--bg);
+}
+
+.navbar{
+    background:var(--light);
+}
+
+.profile-card{
+    max-width:300px;
+}
+
+.profile-card img{
+    width:160px;
+    height:160px;
+    object-fit:cover;
+  
+}
+
+.nav-tabs .nav-link.active{
+    background:var(--primary);
+    color:white;
+}
+
+.table{
+    background:white;
+}
+.
+</style>
+
+</head>
+<body>
+
+                                      <!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg shadow-sm">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold text-success" href="#">
+<i class="fa-solid fa-graduation-cap"></i>
+Saylani SMIT
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+
+
+<li class="nav-item">
+    <button class="btn btn-outline-success"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#studentFilter">
+        <i class="fa-solid fa-filter"></i> Filter Student
+    </button>
+</li>
+
+
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+                                 <!--OFFCANVAS-->
+<!-- Filter Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="studentFilter">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">
+            <i class="fa-solid fa-filter"></i> Filter Students
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <form>
+
+                                 <!-- Batch -->
+            <div class="mb-3">
+                <label class="form-label">Batch</label>
+                <select class="form-select">
+                    
+                    <option>Batch 15</option>
+                    <option>Batch 16</option>
+                    <option>Batch 17</option>
+                </select>
+            </div>
+
+                                   <!-- Gender -->
+<label class="form-label">Gender</label>
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+  <label class="form-check-label" for="exampleRadios1">
+    Male
+  </label>
+</div>
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
+  <label class="form-check-label" for="exampleRadios2">
+    female
+  </label>
+</div>
+
+
+<div class="mb-3">
+
+    <label class="form-label">Age</label>
+
+    <!-- Age Box -->
+    <input type="text"
+           class="form-control mb-3"
+           id="ageBox"
+           value="18"
+           readonly>
+
+    <!-- Range -->
+    <input type="range"
+           class="form-range"
+           min="16"
+           max="40"
+           value="18"
+           id="ageRange">
+
+</div>
+
+<script>
+const ageRange = document.getElementById("ageRange");
+const ageBox = document.getElementById("ageBox");
+
+// Default value
+ageBox.value = ageRange.value;
+
+// Update while sliding
+ageRange.addEventListener("input", function () {
+    ageBox.value = this.value;
+});
+</script>
+
+                                <!-- Fees -->
+            <div class="mb-4">
+               <div class="form-check">
+  <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1">
+  <label class="form-check-label" for="radioDefault1">
+    Paid
+  </label>
+</div>
+<div class="form-check">
+  <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2" checked>
+  <label class="form-check-label" for="radioDefault2">
+    Unpaid 
+  </label>
+</div>
+            </div>
+
+            <!-- Apply Button -->
+            <button
+                type="button"
+                class="btn btn-success w-100"
+                data-bs-dismiss="offcanvas">
+                Apply
+            </button>
+
+        </form>
+
+    </div>
+</div>
+<div class="container mt-5">
+
+                                  <!-- Profile -->
+
+<div class="container mt-4">
+    <div class="row">
+                               <!-- PROFILE # 1 -->
+        <div class="col-md-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <img src="image copy.png" class="rounded-circle border img-fluid">
+                    <h4 class="mt-3">Ali</h4>
+                    <p class="text-muted">Web & App Development</p>
+                   <button class="btn btn-success"
+                      data-bs-toggle="modal"
+                      data-bs-target="#AliModal">
+                     View Details
+                    </button>
+                  </div>
+            </div>
+        </div>
+
+                                 <!--MODAL-->
+
+        <div class="modal fade" id="AliModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Student Details
+</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<p><strong>Name:</strong> ALI</p>
+
+<p><strong>CNIC:</strong> 42101-1234567-8</p>
+
+<p><strong>Gender:</strong> Male</p>
+
+<p><strong>Course:</strong> Web Development</p>
+
+<p><strong>Fee:</strong> Paid</p>
+
+<p><strong>Phone:</strong> 03001234567</p>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+                                 <!-- PROFILE # 2 -->
+        <div class="col-md-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <img src="image copy.png" class="rounded-circle border img-fluid">
+                    <h4 class="mt-3">Ahmed</h4>
+                    <p class="text-muted">Graphic Designing</p>
+                    <button class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#AhmedModal">
+                   View Details
+                 </button>
+                </div>
+            </div>
+        </div>
+                            <!--MODAL#2-->
+ <div class="modal fade" id="AhmedModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Student Details
+</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<p><strong>Name:</strong> Ahmed</p>
+
+<p><strong>CNIC:</strong> 42101-1234567-8</p>
+
+<p><strong>Gender:</strong> Male</p>
+
+<p><strong>Course:</strong> Graphic Designing</p>
+
+<p><strong>Fee:</strong> Paid</p>
+
+<p><strong>Phone:</strong> 03001234567</p>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>                        
+                            
+                               <!-- PROFILE # 3 -->
+        <div class="col-md-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <img src="image copy.png" class="rounded-circle border img-fluid">
+                    <h4 class="mt-3">Usman</h4>
+                    <p class="text-muted">Flutter</p>
+                    <button class="btn btn-success"
+                       data-bs-toggle="modal"
+                       data-bs-target="#UsamaModal">
+                      View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+                               <!--MODAL-->
+ <div class="modal fade" id="UsamaModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Student Details
+</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<p><strong>Name:</strong> Usama</p>
+
+<p><strong>CNIC:</strong> 42101-1234567-8</p>
+
+<p><strong>Gender:</strong> Male</p>
+
+<p><strong>Course:</strong> Flutter</p>
+
+<p><strong>Fee:</strong> Paid</p>
+
+<p><strong>Phone:</strong> 03001234567</p>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+                                <!-- PROFILE # 4 -->
+        <div class="col-md-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <img src="image copy.png" class="rounded-circle border img-fluid">
+                    <h4 class="mt-3">Hamza</h4>
+                    <p class="text-muted">Python</p>
+                    <button class="btn btn-success"
+                    data-bs-toggle="modal"
+                    data-bs-target="#HamzaModal">
+                    View Details
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div> 
+                              <!--MODAL-->
+<div class="modal fade" id="HamzaModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Student Details
+</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<p><strong>Name:</strong>Hamza</p>
+
+<p><strong>CNIC:</strong> 42101-1234567-8</p>
+
+<p><strong>Gender:</strong> Male</p>
+
+<p><strong>Course:</strong> python</p>
+
+<p><strong>Fee:</strong> Paid</p>
+
+<p><strong>Phone:</strong> 03001234567</p>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+                                <!-- Tabs -->
+
+<ul class="nav nav-tabs mt-5" id="myTab">
+
+<li class="nav-item">
+
+<button class="nav-link active"
+data-bs-toggle="tab"
+data-bs-target="#assignment">
+
+Assignments
+
+</button>
+
+</li>
+
+<li class="nav-item">
+
+<button class="nav-link"
+data-bs-toggle="tab"
+data-bs-target="#quiz">
+
+Quizzes
+
+</button>
+
+</li>
+
+<li class="nav-item">
+
+<button class="nav-link"
+data-bs-toggle="tab"
+data-bs-target="#attendance">
+
+Attendance
+
+</button>
+
+</li>
+
+</ul>
+
+<div class="tab-content">
+
+                            <!-- Assignment -->
+
+<div class="tab-pane fade show active"
+id="assignment">
+
+<table class="table table-bordered table-hover mt-4">
+
+<thead class="table-success">
+
+<tr>
+
+<th>Title</th>
+<th>Submitted Date</th>
+<th>Topic</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Assignment 1</td>
+<td>07 July 2026</td>
+<td>Bootstrap</td>
+
+</tr>
+
+<tr>
+
+<td>Assignment 2</td>
+<td>10 July 2026</td>
+<td>CSS Variables</td>
+
+</tr>
+
+<tr>
+
+<td>Assignment 3</td>
+<td>15 July 2026</td>
+<td>JavaScript</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+                                 <!-- Quiz -->
+
+<div class="tab-pane fade"
+id="quiz">
+
+<table class="table table-bordered table-hover mt-4">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Quiz</th>
+<th>Date</th>
+<th>Marks</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>HTML Quiz</td>
+<td>05 July 2026</td>
+<td>18 / 20</td>
+
+</tr>
+
+<tr>
+
+<td>CSS Quiz</td>
+<td>12 July 2026</td>
+<td>20 / 20</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+                                <!-- Attendance -->
+
+<div class="tab-pane fade"
+id="attendance">
+
+<table class="table table-bordered table-hover mt-4">
+
+<thead class="table-warning">
+
+<tr>
+
+<th>Month</th>
+<th>Present</th>
+<th>Absent</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>July</td>
+<td>24</td>
+<td>2</td>
+
+</tr>
+
+<tr>
+
+<td>August</td>
+<td>23</td>
+<td>3</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
